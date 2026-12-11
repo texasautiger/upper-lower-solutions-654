@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+TimeScale.Inequalities.Green650.Window.shifted_maximum {T : TimeScale} (W : Window T) {z v w : ℝ → ℝ}
+  (hz : TimeScale.Inequalities.IsC2rd T z v w) (ha : z W.a ≤ 0) (hd : z W.d ≤ 0)
+  (hsign : ∀ s ∈ W.I, 0 < z (T.σ s) → 0 ≤ w s) (k : ℝ) : k ∈ W.J → z k ≤ 0
+'TimeScale.Inequalities.Green650.Window.shifted_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Window.graph_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Window.extend_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Green650.Window.graph_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+TimeScale.Inequalities.Green650.Window.theorem654 {T : TimeScale} (W : Window T) {f : ℝ → ℝ → ℝ} {A B : ℝ}
+  {α α' α'' β β' β'' : ℝ → ℝ} (hf : ContinuousOn (fun p => f p.1 p.2) (W.I ×ˢ Set.univ))
+  (hl : TimeScale.Inequalities.IsLowerSolution T f W.a W.b α α' α'')
+  (hu : TimeScale.Inequalities.IsUpperSolution T f W.a W.b β β' β'') (hord : ∀ t ∈ W.J, α t ≤ β t)
+  (ha : α W.a ≤ A ∧ A ≤ β W.a) (hd : α W.d ≤ B ∧ B ≤ β W.d) :
+  ∃ y v w, TimeScale.Inequalities.IsBVPSolution T f W.a W.b A B y v w ∧ ∀ t ∈ W.J, α t ≤ y t ∧ y t ≤ β t
+'TimeScale.Inequalities.Green650.Window.theorem654' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Printed654.barriers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Printed654.value_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Printed654.value_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Inequalities.Printed654.left_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+TimeScale.Inequalities.Printed654.not_continuousOn : ¬ContinuousOn (fun p => F p.1 p.2) (I ×ˢ Set.univ)
+'TimeScale.Inequalities.Printed654.not_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]

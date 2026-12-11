@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=5.65in,textheight=8.55in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title[Trapping solutions on time scales]{Trapping solutions between upper and lower\\ solutions on a time scale}
+\author{John M. Davis}
+\date{December 10, 2026}
+\hypersetup{pdfauthor={John M. Davis},pdftitle={Trapping solutions between upper and lower solutions on a time scale}}
+\begin{document}
+\begin{abstract}
+The proof of Bohner and Peterson's Theorem~6.54 invokes continuity of a modified forcing. On a mixed time scale its value at a left-dense, right-scattered point can differ from its left limit, even for affine barriers and zero forcing. We preserve continuity in the Green operator by keeping the equation time and the barrier time as separate variables. A shifted maximum principle places the resulting solution between the barriers. Lean verifies both the discontinuity of the printed modification and the existence theorem.
+\end{abstract}
+\maketitle
+
+\section{The ordered Dirichlet problem}
+Let $\T$ be a time scale with forward jump $\sigma$. Fix $a,b\in\T$ with $a\le b$, write $c=\sigma(b)$ and $d=\sigma(c)$, and assume $a<d$. Set $I=[a,b]\cap\T$ and $J=[a,d]\cap\T$. We write $y^\sigma(s)=y(\sigma(s))$. The equation is imposed on $I$, while the bounds on its solution extend to $d$:
+\begin{equation}\label{bvp}
+ y^{\Delta\Delta}(s)=f(s,y^\sigma(s)),\quad s\in I,\qquad
+ y(a)=A,\quad y(d)=B .
+\end{equation}
+
+We use the ambient regularity convention of the Archive of Formalized Time Scales (AFTS) \cite{AFTS}. A function $y$ has class $C^2_{\rm rd}$ here if it has witnesses $v,w$ with $y^\Delta=v$ and $v^\Delta=w$ on $\T^\kappa$, and $w$ is rd-continuous on $\T$. In an equation on $I$, $y^{\Delta\Delta}$ denotes this second witness. An ambient solution satisfies these regularity conditions together with \eqref{bvp}.
+
+\begin{theorem}[Bohner--Peterson {\cite[Theorem~6.54]{BP}}]\label{main}
+Let $f:I\times\R\to\R$ be continuous. Suppose $\alpha,\beta$ have class $C^2_{\rm rd}$, with $\alpha\le\beta$ on $J$, and satisfy
+\[
+ \alpha^{\Delta\Delta}(s)\ge f(s,\alpha^\sigma(s)),\qquad
+ \beta^{\Delta\Delta}(s)\le f(s,\beta^\sigma(s))\qquad(s\in I).
+\]
+If $\alpha(a)\le A\le\beta(a)$ and $\alpha(d)\le B\le\beta(d)$, then \eqref{bvp} has an ambient solution $y$ satisfying $\alpha\le y\le\beta$ on $J$.
+\end{theorem}
+
+The proof in \cite[p.~281]{BP} applies Corollary~6.52 to a bounded modification $F$, asserting that $F$ is continuous on $I\times\R$. In the example below, $F(s,0)=-s$ for $-1<s<0$, yet $F(0,0)=-1$. The two-time Green operator supplies the existence step on this scale as well as on arbitrary time scales.
+
+\newpage
+\section{A shifted maximum principle}
+\begin{lemma}\label{max}
+Let $z$ have class $C^2_{\rm rd}$, with derivative witnesses $v,w$. Assume $z(a),z(d)\le0$ and, for every $s\in I$,
+\[
+                  z(\sigma(s))>0\quad\Longrightarrow\quad w(s)\ge0 .
+\]
+Then $z\le0$ throughout $J$.
+\end{lemma}
+\begin{proof}
+Suppose $z(k)>0$ at some $k\in J$. Let $\ell$ be the last point of $J$ at or before $k$ where $z\le0$, and $r$ the first such point at or after $k$. Both exist by continuity and the endpoint assumptions. Thus $\ell<k<r$ and $z>0$ on $(\ell,r)\cap\T$. The delta fundamental theorem of calculus gives
+\[
+ \int_\ell^k v(s)\,\Delta s=z(k)-z(\ell)>0,\qquad
+ \int_k^r v(s)\,\Delta s=z(r)-z(k)<0 .
+\]
+Consequently there are $p\in[\ell,k)\cap\T$ and $q\in[k,r)\cap\T$ with $v(p)>0>v(q)$.
+
+For $s\in[p,q)\cap\T$, we have $\ell\le s\le\sigma(s)\le q<r$. Also $q<d=\sigma(c)$ implies $q\le c$, so $s<c=\sigma(b)$ implies $s\le b$. Hence $s\in I$. The only way $\sigma(s)$ can fail to lie in $(\ell,r)$ is $s=\sigma(s)=\ell$. Such a singleton has delta measure zero, since its mass is $\sigma(\ell)-\ell$. At every other integration point the shifted sign hypothesis gives $w(s)\ge0$. It follows that
+\[
+                    v(q)-v(p)=\int_p^q w(s)\,\Delta s\ge0 ,
+\]
+contradicting the signs of $v(p)$ and $v(q)$.
+\end{proof}
+
+\section{Why the forcing has two time arguments}
+The modification printed in \cite[p.~281]{BP} is
+\[
+F(s,x)=
+\begin{cases}
+ f(s,\beta^\sigma(s))+\dfrac{x-\beta^\sigma(s)}{1+|x|}, & x\ge\beta^\sigma(s),\\[4pt]
+ f(s,x), & \alpha^\sigma(s)\le x\le\beta^\sigma(s),\\[2pt]
+ f(s,\alpha^\sigma(s))+\dfrac{x-\alpha^\sigma(s)}{1+|x|}, & x\le\alpha^\sigma(s).
+\end{cases}
+\]
+The branches agree at equality. Take $\T=[-1,0]\cup[1,2]$, $a=-1$, $b=1$, $f=0$, and $\alpha(t)=\beta(t)=t$. Here $d=1$; choose $A=-1$, $B=1$. Both barriers have velocity $1$ and acceleration $0$. All three branches reduce, wherever applicable, to $F(s,x)=(x-\sigma(s))/(1+|x|)$. For $-1<s<0$ we have $\sigma(s)=s$, while $\sigma(0)=1$. Hence
+\[
+ \lim_{s\uparrow0}F(s,0)=\lim_{s\uparrow0}(-s)=0,\qquad F(0,0)=-1 .
+\]
+Even the restriction to $x=0$ fails continuity in the relative topology of $I$. The bounded-forcing corollary requires joint continuity.
+
+At equation time $s$, the unknown appears at time $\sigma(s)$. The correct interval in which to clamp its value is therefore $[\alpha(\sigma(s)),\beta(\sigma(s))]$. Write
+\[
+ P(r,u)=\max\{\alpha(r),\min\{\beta(r),u\}\},\qquad
+ e(v)=\max\{-1,\min\{1,v\}\}.
+\]
+The modified forcing is
+\begin{equation}\label{H}
+ H(s,r,u)= f(s,P(r,u))+e\bigl(u-P(r,u)\bigr),\qquad (s,r)\in I\times J .
+\end{equation}
+
+\newpage
+\section{A Green fixed point and its ambient representative}
+The clipping penalty in \eqref{H} is the one used in the verified proof. The operator samples $r=\sigma(s)$ only when integrating.
+Put $Z=I\times J$. For $x\in C(J)$ define $N(x)(s,r)=H(s,r,x(r))$. With $U=\norm{\alpha}_{C(J)}+\norm{\beta}_{C(J)}$, the clamp takes values in $[-U,U]$. Hence, for every $x$,
+\[
+       \norm{N(x)}_\infty\le Q:=1+\max_{(s,u)\in I\times[-U,U]}|f(s,u)|.
+\]
+The assignment $N:C(J)\to C(Z)$ is continuous in the supremum norms. Indeed, in a neighborhood of a given $x$ all state values lie in a common compact interval, on which continuity of $H$ is uniform in $(s,r)$.
+
+Let $\nu$ be the image of delta measure on $[a,c)\cap\T$ under $s\mapsto(s,\sigma(s))$, and write $L(h)=\int_Z h\,d\nu$. Define
+\[
+ z_0(t)=A+\frac{B-A}{d-a}(t-a),\qquad
+ k_t(s,r)=(t-r)_+-\frac{(t-a)(d-r)}{d-a},
+\]
+where $v_+=\max(v,0)$. On the forward-jump graph, $k_t$ is the Dirichlet Green kernel for the second delta derivative \cite[Corollary~4.76]{BP}. The operator for the modified problem is
+\[
+                  (\mathcal Gx)(t)=z_0(t)+L\bigl(k_t N(x)\bigr).
+\]
+The product kernel is jointly continuous on $J\times Z$, so $t\mapsto k_t$ is continuous in $C(Z)$. Boundedness of $L$ gives sup-norm continuity of $\mathcal G$ and the uniform bound $\norm{\mathcal Gx}_\infty\le R$, where
+\[
+             R=\norm{z_0}_\infty+\norm{L}\,Q\max_{t\in J}\norm{k_t}_\infty .
+\]
+The closed ball of radius $R$ about zero is invariant. For $t,u\in J$,
+\[
+ |(\mathcal Gx)(t)-(\mathcal Gx)(u)|
+ \le |z_0(t)-z_0(u)|+\norm{L}\,Q\,\norm{k_t-k_u}_\infty .
+\]
+Arzel\`a--Ascoli gives compact closure of the image of the ball. Schauder's theorem yields a fixed point $x\in C(J)$.
+
+To obtain the ambient solution, let $\pi_h(t)=\max(a,\min(h,t))$ for $h=b,d$, and extend the frozen forcing to $\T$ by
+\[
+              g(s)=N(x)\bigl(\pi_b(s),\pi_d(\sigma(s))\bigr).
+\]
+Both coordinates remain on the time scale. At a right-dense point $t$ the pair is continuous along $\T$; at a left-dense point, $s\le\sigma(s)\le t$ for $s<t$ gives the left limit. Thus $g$ is rd-continuous. Set $V(t)=\int_a^t g(s)\,\Delta s$ and $S(t)=\int_a^t V(s)\,\Delta s$. The function
+\[
+ y(t)=A+\gamma(t-a)+S(t),\qquad \gamma=\frac{B-A-S(d)}{d-a},
+\]
+has the required boundary values and ambient witnesses $\gamma+V$ and $g$. To identify its restriction to $J$, delta integration by parts gives
+\[
+ S(t)=\int_a^t (t-\sigma(s))g(s)\,\Delta s
+     =\int_a^c (t-\sigma(s))_+g(s)\,\Delta s,\qquad t\in J .
+\]
+For $t\le c$ the positive part vanishes for $s\ge t$. If $t>c$, then $t=d=\sigma(c)$, and the last step at $c$ contributes zero. Substitution at $t$ and $d$ now gives $y|_J=\mathcal Gx=x$. Consequently $y^{\Delta\Delta}(s)=H(s,\sigma(s),y^\sigma(s))$ on $I$, including the equation at $b$.
+
+\newpage
+\section{Trapping and verification}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Put $z=y-\beta$. The boundary hypotheses give $z(a),z(d)\le0$. If $z^\sigma(s)>0$, clamping sends $y^\sigma(s)$ to $\beta^\sigma(s)$. The upper solution inequality then gives
+\[
+ z^{\Delta\Delta}(s)
+   = f(s,\beta^\sigma(s))-\beta^{\Delta\Delta}(s)+e(z^\sigma(s))>0 .
+\]
+Lemma~\ref{max} gives $y\le\beta$ on $J$. For the other bound put $h=\alpha-y$. Again $h(a),h(d)\le0$. If $h^\sigma(s)>0$, clamping sends $y^\sigma(s)$ to $\alpha^\sigma(s)$, and the differential inequality for $\alpha$ gives
+\[
+ h^{\Delta\Delta}(s)
+  = \alpha^{\Delta\Delta}(s)-f(s,\alpha^\sigma(s))-e(-h^\sigma(s))>0 .
+\]
+A second application of the lemma gives $\alpha\le y$ on $J$. Since $\sigma(s)\in J$ for $s\in I$, we now have $P(\sigma(s),y^\sigma(s))=y^\sigma(s)$ there. The penalty is $e(0)=0$, so the same ambient witnesses solve \eqref{bvp}.
+\end{proof}
+
+\subsection*{What Lean verified}
+The proof was checked with Lean~4.36.0 against AFTS revision \code{28a1f474}. All five declarations below belong to the namespace
+\begin{center}
+\code{TimeScale.Inequalities.Green650.Window}.
+\end{center}
+
+\smallskip\noindent
+\code{shifted\_maximum} proves Lemma~\ref{max} with the weak sign $w(s)\ge0$. It allows arbitrary dense and scattered points in the window.
+
+\smallskip\noindent
+\code{graph\_fixed} gives a Green fixed point for every continuous, uniformly bounded assignment $N:C(J)\to C(Z)$. For every continuous $h$ on $Z$, \code{extend\_graph} supplies an ambient rd-continuous function agreeing with $h(s,\sigma(s))$ on $I$. For a fixed point, \code{graph\_ambient} supplies its ambient representative, both derivative witnesses, the boundary values, and the equation for the frozen forcing.
+
+\smallskip\noindent
+\code{theorem654} takes AFTS lower and upper solutions, their order on $J$, the two boundary brackets, and continuity of $f$ on $I\times\R$. It returns $y,v,w$ satisfying \code{IsBVPSolution} for the original $f$, with $\alpha(t)\le y(t)\le\beta(t)$ for every $t\in J$.
+
+\smallskip\noindent
+The companion module \code{PrintedForcing654} defines the printed branches and the mixed time scale. Lean checks both barrier predicates, the forward jumps, the values on the left and at zero, and the left limit. Its theorem \code{not\_continuousOn} proves failure of joint continuity on $I\times\R$. The audits of the discontinuity and the existence theorem report only \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted in developing and checking the Lean proofs and in drafting this note.
+\begin{thebibliography}{2}
+\bibitem{BP} M. Bohner and A. Peterson, \emph{Dynamic Equations on Time Scales: An Introduction with Applications}, Birkh\"auser, Boston, 2001, especially pp.~279--282.
+\bibitem{AFTS} Archive of Formalized Time Scales, \href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/TimeScales/Inequalities/UpperLower.lean}{\emph{Upper and lower solutions}}, revision \code{28a1f474}.
+\end{thebibliography}
+\end{document}
