@@ -41,3 +41,9 @@ dependency modules are from [harfe/fixed-point-theorems-lean4](https://github.co
 their MIT license is included in `FixedPointTheorems/`.
 
 PrintedForcing654.lean checks the printed forcing on the mixed scale. The revised note and standalone LaTeX source are in paper/. The combined declaration audit is in audit.txt.
+
+## License
+
+The code is released under the Apache 2.0 license (see `LICENSE`), except the files in
+`FixedPointTheorems/`, which keep their MIT license. The note in `paper/` is released under
+CC BY 4.0.
